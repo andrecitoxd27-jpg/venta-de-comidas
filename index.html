@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Dulce Mesa – Gastronomía & Sabor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #FDF6EC;
+      --warm:     #F5E6C8;
+      --gold:     #C8922A;
+      --rust:     #B04A1A;
+      --dark:     #1A1008;
+      --text:     #3B2800;
+      --light:    #FFFAF3;
+      --shadow:   rgba(80,30,0,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ──────────────────────────────────────── */
+    header {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(200,146,42,0.30) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(176,74,26,0.25) 0%, transparent 55%),
+        linear-gradient(160deg, #2A1500 0%, #1A1008 60%, #0D0804 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(200,146,42,0.08) 0 2px, transparent 2px),
+        radial-gradient(circle at 85% 75%, rgba(200,146,42,0.08) 0 2px, transparent 2px);
+      background-size: 60px 60px;
+      opacity: .6;
+    }
+
+    .hero-badge {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .75rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(200,146,42,.4);
+      padding: .45rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeDown .8s ease both;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--cream);
+      text-align: center;
+      animation: fadeDown 1s .15s ease both;
+    }
+
+    header h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(253,246,236,.65);
+      margin-top: 1.4rem;
+      text-align: center;
+      max-width: 500px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 1s .35s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.8rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1s .5s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .9rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 6px 24px rgba(200,146,42,.4);
+    }
+    .btn-primary:hover { background: #a87523; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,146,42,.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .9rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 2px solid rgba(253,246,236,.35);
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: rgba(253,246,236,.4);
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { width: 20px; opacity: .5; }
+
+    /* ── NAV ───────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,16,8,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,146,42,.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(253,246,236,.7);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .85rem;
+      padding: .5rem 1.1rem;
+      border-radius: 6px;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .nav-phone:hover { background: #a87523; }
+
+    /* ── SECTIONS ──────────────────────────────────── */
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-eyebrow {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--rust); }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── CATEGORY TABS ─────────────────────────────── */
+    .tab-bar {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 2px solid rgba(58,40,0,.18);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: .55rem 1.3rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all .22s;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* ── MENU GRID ─────────────────────────────────── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--light);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(200,146,42,.15);
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: cardIn .5s ease forwards;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px var(--shadow); }
+
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: var(--warm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Illustrated placeholder art for each food */
+    .card-art {
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, var(--warm) 0%, #eeddb0 100%);
+      position: relative;
+    }
+
+    .card-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,.3), transparent 60%);
+    }
+
+    .card-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+    .card-category {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .4rem;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: .5rem;
+    }
+
+    .card-desc {
+      font-size: .875rem;
+      color: rgba(58,40,0,.65);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--rust);
+    }
+
+    .card-price span { font-size: .8rem; font-weight: 400; color: rgba(58,40,0,.5); }
+
+    .add-btn {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: .5rem 1rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .add-btn:hover { background: var(--gold); transform: scale(1.05); }
+
+    /* Badge */
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--rust);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    /* ── SPECIAL BANNER ────────────────────────────── */
+    .banner {
+      background: linear-gradient(120deg, #2A1500 0%, #B04A1A 50%, #C8922A 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-style: italic;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .banner p { font-size: 1.1rem; opacity: .85; margin-bottom: 2rem; position: relative; font-weight: 300; }
+    .banner .big-phone {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: .05em;
+      position: relative;
+      color: #FFE5A0;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media(max-width:720px){ .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .about-visual {
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--warm), #e5c88a);
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(200,146,42,.15);
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p { line-height: 1.8; color: rgba(58,40,0,.75); margin-bottom: 1rem; font-size: .975rem; }
+    .stat-row { display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--rust);
+      display: block;
+    }
+    .stat-label { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(58,40,0,.5); }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(253,246,236,.6);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    footer .foot-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    footer p { font-size: .875rem; line-height: 1.7; }
+    footer .foot-phone { color: var(--gold); font-weight: 700; font-size: 1.1rem; }
+
+    /* ── FLOATING CTA ──────────────────────────────── */
+    .float-cta {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      z-index: 200;
+      background: #25D366;
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,.5);
+      transition: transform .25s, box-shadow .25s;
+      animation: pulseGreen 2.5s infinite;
+    }
+    .float-cta:hover { transform: scale(1.12); box-shadow: 0 12px 40px rgba(37,211,102,.6); }
+
+    /* ── ANIMATIONS ────────────────────────────────── */
+    @keyframes fadeDown { from { opacity:0; transform: translateY(-20px);} to { opacity:1; transform: none;} }
+    @keyframes fadeUp   { from { opacity:0; transform: translateY(20px);}  to { opacity:1; transform: none;} }
+    @keyframes bounce   { 0%,100%{ transform: translate(-50%,0);} 50%{ transform: translate(-50%,8px);} }
+    @keyframes cardIn   { to { opacity:1; transform: none;} }
+    @keyframes pulseGreen {
+      0%,100%{ box-shadow: 0 8px 30px rgba(37,211,102,.5); }
+      50%    { box-shadow: 0 8px 30px rgba(37,211,102,.85), 0 0 0 14px rgba(37,211,102,.12); }
+    }
+
+    /* ── PIE SIZE SELECTOR ─────────────────────────── */
+    .size-selector {
+      display: flex;
+      gap: .45rem;
+      margin-bottom: 1rem;
+    }
+    .size-btn {
+      flex: 1;
+      background: var(--warm);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: .55rem .2rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all .22s;
+      font-family: 'Lato', sans-serif;
+    }
+    .size-btn:hover { border-color: var(--gold); background: #fdf0d5; }
+    .size-btn.selected { border-color: var(--gold); background: #fff7e6; box-shadow: 0 2px 10px rgba(200,146,42,.25); }
+    .size-tag {
+      display: block;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(58,40,0,.45);
+    }
+    .size-nom {
+      display: block;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: .1rem 0;
+    }
+    .size-bs {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--rust);
+    }
+    .size-hint {
+      display: block;
+      font-size: .58rem;
+      color: rgba(58,40,0,.4);
+      margin-top: .1rem;
+    }
+    .pie-order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: .2rem;
+    }
+    .pie-selected-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--rust);
+      transition: all .2s;
+    }
+    .pie-selected-price small { font-size: .7rem; color: rgba(58,40,0,.5); font-weight: 400; font-family: 'Lato', sans-serif; }
+
+    /* ── HIDDEN / FILTER ───────────────────────────── */
+    .card.hidden { display: none; }
+
+    /* ── RESPONSIVE NAV ────────────────────────────── */
+    @media(max-width:680px){
+      .nav-links { display: none; }
+      nav { padding: .8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-cta" href="tel:74445257" title="Llamar para pedir">📞</a>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">La Dulce Mesa</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#pedidos">Pedidos</a></li>
+  </ul>
+  <a class="nav-phone" href="tel:74445257">📞 74445257</a>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero-badge">🍽️ Gastronomía artesanal · Cochabamba, BO</div>
+  <h1>La <em>Dulce</em><br/>Mesa</h1>
+  <p class="hero-sub">Pies caseros, pizzas, postres y mucho más.<br/>Sabor de hogar en cada bocado.</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#menu">Ver el Menú</a>
+    <a class="btn-outline" href="tel:74445257">Llamar y pedir</a>
+  </div>
+  <div class="scroll-hint">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    Desliza
+  </div>
+</header>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Nuestro Menú</p>
+    <h2 class="section-title">Elige tu <em>favorito</em></h2>
+    <div class="divider"></div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-cat="all">Todos</button>
+      <button class="tab-btn" data-cat="pies">🥧 Pies</button>
+      <button class="tab-btn" data-cat="pizza">🍕 Pizza</button>
+      <button class="tab-btn" data-cat="salado">🥗 Salados</button>
+      <button class="tab-btn" data-cat="postres">🍰 Postres</button>
+      <button class="tab-btn" data-cat="bebidas">🥤 Bebidas</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- PIES -->
+      <div class="card" data-cat="pies" style="animation-delay:.05s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFFDE7,#FFD54F);">🍋<span class="badge">⭐ Popular</span></div>
+        <div class="card-body">
+          <p class="card-category">Pies</p>
+          <h3 class="card-name">Pie de Limón</h3>
+          <p class="card-desc">Relleno cremoso de limón con merengue tostado sobre base de galleta. Fresco y delicioso.</p>
+          <div class="size-selector">
+            <button class="size-btn selected" onclick="selectSize(this,'limon',12)">
+              <span class="size-tag">🍽️ Personal</span>
+              <span class="size-nom">Personal</span>
+              <span class="size-bs">12 Bs</span>
+              <span class="size-hint">1 porción</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'limon',40)">
+              <span class="size-tag">👨‍👩‍👧 Familiar</span>
+              <span class="size-nom">Mediano</span>
+              <span class="size-bs">40 Bs</span>
+              <span class="size-hint">4–6 porciones</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'limon',75)">
+              <span class="size-tag">🎉 Fiesta</span>
+              <span class="size-nom">Extra Grande</span>
+              <span class="size-bs">75 Bs</span>
+              <span class="size-hint">8–10 porciones</span>
+            </button>
+          </div>
+          <div class="pie-order-row">
+            <p class="pie-selected-price" id="price-limon">12 <small>Bs</small></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pies" style="animation-delay:.1s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFF3E0,#FF8F00);">🌟<span class="badge">🔥 Especial</span></div>
+        <div class="card-body">
+          <p class="card-category">Pies</p>
+          <h3 class="card-name">Pie de Maracuyá</h3>
+          <p class="card-desc">Intenso sabor tropical de maracuyá natural con base crujiente. Un clásico irresistible.</p>
+          <div class="size-selector">
+            <button class="size-btn selected" onclick="selectSize(this,'maracuya',12)">
+              <span class="size-tag">🍽️ Personal</span>
+              <span class="size-nom">Personal</span>
+              <span class="size-bs">12 Bs</span>
+              <span class="size-hint">1 porción</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'maracuya',40)">
+              <span class="size-tag">👨‍👩‍👧 Familiar</span>
+              <span class="size-nom">Mediano</span>
+              <span class="size-bs">40 Bs</span>
+              <span class="size-hint">4–6 porciones</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'maracuya',75)">
+              <span class="size-tag">🎉 Fiesta</span>
+              <span class="size-nom">Extra Grande</span>
+              <span class="size-bs">75 Bs</span>
+              <span class="size-hint">8–10 porciones</span>
+            </button>
+          </div>
+          <div class="pie-order-row">
+            <p class="pie-selected-price" id="price-maracuya">12 <small>Bs</small></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pies" style="animation-delay:.15s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FBE9E7,#FF7043);">🍎</div>
+        <div class="card-body">
+          <p class="card-category">Pies</p>
+          <h3 class="card-name">Pie de Manzana</h3>
+          <p class="card-desc">Manzanas caramelizadas con canela y nuez moscada en masa hojaldrada dorada y crujiente.</p>
+          <div class="size-selector">
+            <button class="size-btn selected" onclick="selectSize(this,'manzana',12)">
+              <span class="size-tag">🍽️ Personal</span>
+              <span class="size-nom">Personal</span>
+              <span class="size-bs">12 Bs</span>
+              <span class="size-hint">1 porción</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'manzana',40)">
+              <span class="size-tag">👨‍👩‍👧 Familiar</span>
+              <span class="size-nom">Mediano</span>
+              <span class="size-bs">40 Bs</span>
+              <span class="size-hint">4–6 porciones</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'manzana',75)">
+              <span class="size-tag">🎉 Fiesta</span>
+              <span class="size-nom">Extra Grande</span>
+              <span class="size-bs">75 Bs</span>
+              <span class="size-hint">8–10 porciones</span>
+            </button>
+          </div>
+          <div class="pie-order-row">
+            <p class="pie-selected-price" id="price-manzana">12 <small>Bs</small></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pies" style="animation-delay:.2s">
+        <div class="card-art" style="background:linear-gradient(135deg,#EFEBE9,#5D4037);">🍫</div>
+        <div class="card-body">
+          <p class="card-category">Pies</p>
+          <h3 class="card-name">Pie de Chocolate</h3>
+          <p class="card-desc">Ganache suave de chocolate semiamargo con base de brownie crujiente. Para los amantes del cacao.</p>
+          <div class="size-selector">
+            <button class="size-btn selected" onclick="selectSize(this,'choco',12)">
+              <span class="size-tag">🍽️ Personal</span>
+              <span class="size-nom">Personal</span>
+              <span class="size-bs">12 Bs</span>
+              <span class="size-hint">1 porción</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'choco',40)">
+              <span class="size-tag">👨‍👩‍👧 Familiar</span>
+              <span class="size-nom">Mediano</span>
+              <span class="size-bs">40 Bs</span>
+              <span class="size-hint">4–6 porciones</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'choco',75)">
+              <span class="size-tag">🎉 Fiesta</span>
+              <span class="size-nom">Extra Grande</span>
+              <span class="size-bs">75 Bs</span>
+              <span class="size-hint">8–10 porciones</span>
+            </button>
+          </div>
+          <div class="pie-order-row">
+            <p class="pie-selected-price" id="price-choco">12 <small>Bs</small></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pies" style="animation-delay:.25s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FCE4EC,#E91E63);">🍓</div>
+        <div class="card-body">
+          <p class="card-category">Pies</p>
+          <h3 class="card-name">Pie de Fresa</h3>
+          <p class="card-desc">Fresas frescas y crema pastelera sobre base crujiente. Ligero, aromático e irresistible.</p>
+          <div class="size-selector">
+            <button class="size-btn selected" onclick="selectSize(this,'fresa',12)">
+              <span class="size-tag">🍽️ Personal</span>
+              <span class="size-nom">Personal</span>
+              <span class="size-bs">12 Bs</span>
+              <span class="size-hint">1 porción</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'fresa',40)">
+              <span class="size-tag">👨‍👩‍👧 Familiar</span>
+              <span class="size-nom">Mediano</span>
+              <span class="size-bs">40 Bs</span>
+              <span class="size-hint">4–6 porciones</span>
+            </button>
+            <button class="size-btn" onclick="selectSize(this,'fresa',75)">
+              <span class="size-tag">🎉 Fiesta</span>
+              <span class="size-nom">Extra Grande</span>
+              <span class="size-bs">75 Bs</span>
+              <span class="size-hint">8–10 porciones</span>
+            </button>
+          </div>
+          <div class="pie-order-row">
+            <p class="pie-selected-price" id="price-fresa">12 <small>Bs</small></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIZZA -->
+      <div class="card" data-cat="pizza" style="animation-delay:.05s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFF9C4,#F57F17);">🍕<span class="badge">⭐ Popular</span></div>
+        <div class="card-body">
+          <p class="card-category">Pizza</p>
+          <h3 class="card-name">Pizza Especial de la Casa</h3>
+          <p class="card-desc">Mozzarella, jamón, champiñones, aceitunas y tomate cherry. Masa artesanal horneada al horno.</p>
+          <div class="card-footer">
+            <p class="card-price">75 <span>Bs / entera</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pizza" style="animation-delay:.1s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFCCBC,#E64A19);">🍖</div>
+        <div class="card-body">
+          <p class="card-category">Pizza</p>
+          <h3 class="card-name">Pizza BBQ Pollo</h3>
+          <p class="card-desc">Salsa BBQ casera, pollo desmenuzado, cebolla caramelizada y queso derretido. Irresistible.</p>
+          <div class="card-footer">
+            <p class="card-price">78 <span>Bs / entera</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pizza" style="animation-delay:.15s">
+        <div class="card-art" style="background:linear-gradient(135deg,#E8F5E9,#4CAF50);">🥗</div>
+        <div class="card-body">
+          <p class="card-category">Pizza</p>
+          <h3 class="card-name">Pizza Veggie</h3>
+          <p class="card-desc">Pimentones, brócoli, cebolla morada, tomate y abundante queso. Fresca y colorida.</p>
+          <div class="card-footer">
+            <p class="card-price">68 <span>Bs / entera</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pizza" style="animation-delay:.2s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFF3E0,#FF6F00);">🧀</div>
+        <div class="card-body">
+          <p class="card-category">Pizza</p>
+          <h3 class="card-name">Pizza 4 Quesos</h3>
+          <p class="card-desc">Mozzarella, gouda, parmesano y queso crema. Masa delgada y crujiente. Clásico infalible.</p>
+          <div class="card-footer">
+            <p class="card-price">80 <span>Bs / entera</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALADOS -->
+      <div class="card" data-cat="salado" style="animation-delay:.05s">
+        <div class="card-art" style="background:linear-gradient(135deg,#E3F2FD,#1565C0);">🥪</div>
+        <div class="card-body">
+          <p class="card-category">Salados</p>
+          <h3 class="card-name">Sándwich Completo</h3>
+          <p class="card-desc">Pan artesanal, pollo a la plancha, lechuga, tomate, pepino, queso y mayonesa especial.</p>
+          <div class="card-footer">
+            <p class="card-price">28 <span>Bs / unidad</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="salado" style="animation-delay:.1s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFF8E1,#F9A825);">🌮<span class="badge">Nuevo</span></div>
+        <div class="card-body">
+          <p class="card-category">Salados</p>
+          <h3 class="card-name">Empanadas x3</h3>
+          <p class="card-desc">Empanadas criollas de pollo o carne, bien horneadas, con ají y cebolla. Raciones de 3 unidades.</p>
+          <div class="card-footer">
+            <p class="card-price">22 <span>Bs / 3 und</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="salado" style="animation-delay:.15s">
+        <div class="card-art" style="background:linear-gradient(135deg,#F3E5F5,#6A1B9A);">🥘</div>
+        <div class="card-body">
+          <p class="card-category">Salados</p>
+          <h3 class="card-name">Lasaña Casera</h3>
+          <p class="card-desc">Pasta artesanal con boloñesa de carne, bechamel cremosa y queso gratinado al horno.</p>
+          <div class="card-footer">
+            <p class="card-price">45 <span>Bs / porción</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- POSTRES -->
+      <div class="card" data-cat="postres" style="animation-delay:.05s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FCE4EC,#C62828);">🎂</div>
+        <div class="card-body">
+          <p class="card-category">Postres</p>
+          <h3 class="card-name">Torta de Cumpleaños</h3>
+          <p class="card-desc">Bizcocho esponjoso con crema chantilly y fresas. Personalizable. Pedido con 24 h de anticipación.</p>
+          <div class="card-footer">
+            <p class="card-price">150 <span>Bs / torta</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="postres" style="animation-delay:.1s">
+        <div class="card-art" style="background:linear-gradient(135deg,#D7CCC8,#4E342E);">🍮</div>
+        <div class="card-body">
+          <p class="card-category">Postres</p>
+          <h3 class="card-name">Flan de Vainilla</h3>
+          <p class="card-desc">Suave flan de vainilla con caramelo dorado. Tradicional, cremoso y sin igual.</p>
+          <div class="card-footer">
+            <p class="card-price">18 <span>Bs / porción</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="postres" style="animation-delay:.15s">
+        <div class="card-art" style="background:linear-gradient(135deg,#E0F7FA,#00838F);">🍦</div>
+        <div class="card-body">
+          <p class="card-category">Postres</p>
+          <h3 class="card-name">Helado Artesanal</h3>
+          <p class="card-desc">Sabores del día: maracuyá, chocolate, fresa y vainilla. Hecho a mano con ingredientes naturales.</p>
+          <div class="card-footer">
+            <p class="card-price">15 <span>Bs / bola</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div class="card" data-cat="bebidas" style="animation-delay:.05s">
+        <div class="card-art" style="background:linear-gradient(135deg,#FFF9C4,#F9A825);">🍹</div>
+        <div class="card-body">
+          <p class="card-category">Bebidas</p>
+          <h3 class="card-name">Jugo Natural</h3>
+          <p class="card-desc">Naranja, maracuyá, durazno o manzana. Preparado al momento con fruta fresca. Sin conservantes.</p>
+          <div class="card-footer">
+            <p class="card-price">12 <span>Bs / vaso</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="bebidas" style="animation-delay:.1s">
+        <div class="card-art" style="background:linear-gradient(135deg,#EFEBE9,#4E342E);">☕</div>
+        <div class="card-body">
+          <p class="card-category">Bebidas</p>
+          <h3 class="card-name">Café Especial</h3>
+          <p class="card-desc">Americano, cappuccino o latte con leche cremosa. Grano seleccionado de los Yungas bolivianos.</p>
+          <div class="card-footer">
+            <p class="card-price">14 <span>Bs / taza</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="bebidas" style="animation-delay:.15s">
+        <div class="card-art" style="background:linear-gradient(135deg,#E8F5E9,#2E7D32);">🍵</div>
+        <div class="card-body">
+          <p class="card-category">Bebidas</p>
+          <h3 class="card-name">Api Morado</h3>
+          <p class="card-desc">Bebida tradicional boliviana de maíz morado, especias y clavo. Caliente y muy reconfortante.</p>
+          <div class="card-footer">
+            <p class="card-price">10 <span>Bs / vaso</span></p>
+            <button class="add-btn" onclick="llamar()">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+  </div>
+</section>
+
+<!-- BANNER PEDIDOS -->
+<div class="banner" id="pedidos">
+  <h2>¿Listo para pedir?</h2>
+  <p>Llámanos o escríbenos, atendemos pedidos a domicilio y para llevar</p>
+  <a class="big-phone" href="tel:74445257">📞 74445257</a>
+  <br/><br/>
+  <p style="opacity:.6; font-size:.85rem;">Horario de atención: Lun–Sáb 9:00 AM – 9:00 PM · Dom 10:00 AM – 7:00 PM</p>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros" style="background: var(--light);">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-visual">🍰</div>
+      <div class="about-text">
+        <p class="section-eyebrow">Nuestra historia</p>
+        <h2 class="section-title">Cocinamos con<br/><em>pasión</em> desde el primer día</h2>
+        <p>En <strong>La Dulce Mesa</strong> creemos que la buena comida va más allá del sabor: es una experiencia que conecta personas y crea recuerdos. Cada pie, cada pizza y cada postre es elaborado con ingredientes frescos y recetas propias.</p>
+        <p>Nacimos con el sueño de llevar sabores auténticos a cada hogar. Hoy somos el lugar de confianza para celebraciones, antojos y momentos especiales.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Años de experiencia</span></div>
+          <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Sabores en el menú</span></div>
+          <div class="stat"><span class="stat-num">★4.9</span><span class="stat-label">Valoración promedio</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">La Dulce Mesa</div>
+  <p>Gastronomía artesanal · Pies, pizzas, postres y más</p>
+  <br/>
+  <p>📞 <a class="foot-phone" href="tel:74445257">74445257</a></p>
+  <br/>
+  <p style="font-size:.78rem; opacity:.4;">© 2025 La Dulce Mesa. Todos los derechos reservados. Precios en Bolivianos (Bs).</p>
+</footer>
+
+<script>
+  // ── PIE SIZE SELECTOR ────────────────────────────────
+  function selectSize(btn, pieId, price) {
+    const siblings = btn.parentElement.querySelectorAll('.size-btn');
+    siblings.forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const priceEl = document.getElementById('price-' + pieId);
+    if (priceEl) {
+      priceEl.innerHTML = price + ' <small>Bs</small>';
+      priceEl.style.transform = 'scale(1.18)';
+      setTimeout(() => priceEl.style.transform = '', 220);
+    }
+  }
+
+  // ── TAB FILTER ────────────────────────────────────────
+  const tabs  = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('.card');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      cards.forEach((card, i) => {
+        const match = cat === 'all' || card.dataset.cat === cat;
+        card.classList.toggle('hidden', !match);
+        if (match) {
+          card.style.animationDelay = (i * 0.05) + 's';
+          card.style.animation = 'none';
+          void card.offsetWidth; // reflow
+          card.style.animation = `cardIn .45s ${i*0.05}s ease forwards`;
+        }
+      });
+    });
+  });
+
+  // ── LLAMAR ───────────────────────────────────────────
+  function llamar() {
+    window.location.href = 'tel:74445257';
+  }
+
+  // ── SCROLL REVEAL (IntersectionObserver) ─────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = `cardIn .5s ease forwards`;
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  cards.forEach(c => observer.observe(c));
+
+  // ── NAV ACTIVE SCROLL ─────────────────────────────────
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
